@@ -13,8 +13,12 @@ import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.Spinner;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.TableLayout;
 import android.widget.TableRow;
 import android.widget.TextView;
@@ -38,10 +42,16 @@ public class MainActivity extends AppCompatActivity {
 
     private TextView mScoreTextView;
     private Button mNewGameButton;
+    private Button mHintButton;
+    private Spinner mImageSpinner;
     private EditText levelEditText;
     private TextView timeTextView;
     private TableLayout tableLayout;
     private TextView stepTextView;
+
+    private int mHintCount = 0;
+    private static final int MAX_HINTS = 3;
+    private int mSelectedImageId = R.drawable.kitty;
 
     private int time;
     private int step;
@@ -120,12 +130,41 @@ public class MainActivity extends AppCompatActivity {
         mScoreTextView = (TextView)findViewById(R.id.text_score);
         tableLayout = (TableLayout)findViewById(R.id.tableLayout);
         mNewGameButton = (Button)findViewById(R.id.newGameBtn);
+        mHintButton = (Button)findViewById(R.id.hintBtn);
+        mImageSpinner = (Spinner)findViewById(R.id.imageSpinner);
         levelEditText = (EditText)findViewById(R.id.LevelEditText);
         timeTextView = (TextView)findViewById(R.id.timeTextView);
         stepTextView = (TextView)findViewById(R.id.stepTextView);
 
-
         mNewGameButton.setOnClickListener(mNewGameButtonOnClickListener);
+        mHintButton.setOnClickListener(mHintButtonOnClickListener);
+
+        // 设置图片选择Spinner的监听器
+        mImageSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                switch (position) {
+                    case 0:
+                        mSelectedImageId = R.drawable.kitty;
+                        break;
+                    case 1:
+                        mSelectedImageId = R.drawable.duck;
+                        break;
+                }
+                // 切换图片后重新初始化游戏
+                if (mGameState != PuzzleGameState.PLAYING) {
+                    tableLayout.removeAllViews();
+                    initGames();
+                    updateGameState();
+                }
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+                // 默认选择第一张图片
+                mSelectedImageId = R.drawable.kitty;
+            }
+        });
 
         initGames();
         updateGameState();
@@ -135,7 +174,7 @@ public class MainActivity extends AppCompatActivity {
     private void initGames() {
         mPuzzleGameBoard = new PuzzleGameBoard(mPuzzleBoardSize, mPuzzleBoardSize);
 
-        Bitmap fullImageBitmap = BitmapFactory.decodeResource(getResources(), TILE_IMAGE_ID);
+        Bitmap fullImageBitmap = BitmapFactory.decodeResource(getResources(), mSelectedImageId);
 
         //切图片
         int fullImageWidth = fullImageBitmap.getWidth();
@@ -309,6 +348,69 @@ public class MainActivity extends AppCompatActivity {
         mScoreTextView.setText(String.valueOf(mPuzzleBoardSize * step * 10 - time));
     }
 
+    private void showHint() {
+        if (mHintCount >= MAX_HINTS) {
+            Toast.makeText(MainActivity.this, "已经用完所有提示机会！", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        // 查找一个可以移动到空位的 tiles
+        int emptyRow = -1;
+        int emptyCol = -1;
+
+        // 找到空位
+        for (int i = 0; i < mPuzzleBoardSize; i++) {
+            for (int j = 0; j < mPuzzleBoardSize; j++) {
+                if (mPuzzleGameBoard.getTile(i, j).isEmpty()) {
+                    emptyRow = i;
+                    emptyCol = j;
+                    break;
+                }
+            }
+            if (emptyRow != -1) break;
+        }
+
+        // 检查空位的上下左右四个方向
+        int[][] directions = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
+        for (int[] dir : directions) {
+            int newRow = emptyRow + dir[0];
+            int newCol = emptyCol + dir[1];
+
+            if (mPuzzleGameBoard.isWithinBounds(newRow, newCol)) {
+                // 将变量声明为final，以便在内部类中使用
+                final int finalRow = newRow;
+                final int finalCol = newCol;
+                
+                // 高亮显示可移动的 tile
+                mPuzzleTileViews[finalRow][finalCol].setAlpha(0.5f);
+                mHintCount++;
+
+                // 1秒后恢复透明度
+                new Handler().postDelayed(new Runnable() {
+                    @Override
+                    public void run() {
+                        mPuzzleTileViews[finalRow][finalCol].setAlpha(1.0f);
+                    }
+                }, 1000);
+
+                Toast.makeText(MainActivity.this, "提示：点击此方块可以移动！", Toast.LENGTH_SHORT).show();
+                return;
+            }
+        }
+    }
+
+    // 提示按钮点击事件
+    private View.OnClickListener mHintButtonOnClickListener = new View.OnClickListener() {
+        @Override
+        public void onClick(View v) {
+            if (mGameState != PuzzleGameState.PLAYING) {
+                Toast.makeText(MainActivity.this, "请先开始游戏！", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            showHint();
+        }
+    };
+
     private void startNewGame(){
         // TODO: 2019/5/18  打乱小方块顺序，显示开始信息，修改游戏状态
 
@@ -325,6 +427,9 @@ public class MainActivity extends AppCompatActivity {
 
         time = 0;
         timeCount();
+
+        // 重置提示计数
+        mHintCount = 0;
 
         upDateScore();
 
