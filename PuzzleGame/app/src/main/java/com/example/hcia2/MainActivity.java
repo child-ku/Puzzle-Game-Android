@@ -8,7 +8,7 @@ import android.graphics.drawable.Drawable;
 import android.os.Handler;
 import android.os.Message;
 import android.print.PrinterId;
-import android.support.v7.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
@@ -17,9 +17,12 @@ import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TableLayout;
 import android.widget.TableRow;
+import android.widget.ArrayAdapter;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 import android.widget.Toolbar;
+import android.content.Intent;
 
 import java.util.Random;
 import java.util.Timer;
@@ -38,7 +41,7 @@ public class MainActivity extends AppCompatActivity {
 
     private TextView mScoreTextView;
     private Button mNewGameButton;
-    private EditText levelEditText;
+    private Spinner levelSpinner;
     private TextView timeTextView;
     private TableLayout tableLayout;
     private TextView stepTextView;
@@ -61,12 +64,15 @@ public class MainActivity extends AppCompatActivity {
             {-1, 0}
     };
 
+    private static final int FACE_RECOGNITION_REQUEST = 200;
+    private boolean isAgeApproved = false;
+
     private final View.OnClickListener mNewGameButtonOnClickListener = new View.OnClickListener(){
         @Override
         public void onClick(View view){
-            // TODO: 2019/5/17 开始一个新游戏
-            setLevel();
-            startNewGame();
+            // 先进行人脸识别
+            Intent intent = new Intent(MainActivity.this, FaceRecognitionActivity.class);
+            startActivityForResult(intent, FACE_RECOGNITION_REQUEST);
         }
     };
 
@@ -120,10 +126,16 @@ public class MainActivity extends AppCompatActivity {
         mScoreTextView = (TextView)findViewById(R.id.text_score);
         tableLayout = (TableLayout)findViewById(R.id.tableLayout);
         mNewGameButton = (Button)findViewById(R.id.newGameBtn);
-        levelEditText = (EditText)findViewById(R.id.LevelEditText);
+        levelSpinner = (Spinner)findViewById(R.id.levelSpinner);
         timeTextView = (TextView)findViewById(R.id.timeTextView);
         stepTextView = (TextView)findViewById(R.id.stepTextView);
 
+        // 设置格数选择选项
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, 
+                new String[]{"3x3", "4x4", "5x5", "6x6"});
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        levelSpinner.setAdapter(adapter);
+        levelSpinner.setSelection(1); // 默认选中4x4
 
         mNewGameButton.setOnClickListener(mNewGameButtonOnClickListener);
 
@@ -362,22 +374,35 @@ public class MainActivity extends AppCompatActivity {
     };
 
     private void setLevel(){
-        int level = Integer.parseInt(levelEditText.getText().toString());
-        if(level < 3){
-            Toast.makeText(MainActivity.this, "level must >=3 !", Toast.LENGTH_SHORT).show();
-            return;
-        }else{
-            mPuzzleBoardSize = level;
-            tableLayout.removeAllViews();
-            mGameState = PuzzleGameState.NONE;
-            initGames();
-            updateGameState();
-        }
-
-        /*mPuzzleBoardSize = level;
+        String selectedItem = (String) levelSpinner.getSelectedItem();
+        int level = Integer.parseInt(selectedItem.substring(0, 1));
+        
+        mPuzzleBoardSize = level;
         tableLayout.removeAllViews();
         mGameState = PuzzleGameState.NONE;
         initGames();
-        updateGameState();*/
+        updateGameState();
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == FACE_RECOGNITION_REQUEST) {
+            if (resultCode == RESULT_OK) {
+                boolean ageApproved = data.getBooleanExtra("AGE_APPROVED", false);
+                if (ageApproved) {
+                    // 年龄通过，开始游戏
+                    isAgeApproved = true;
+                    setLevel();
+                    startNewGame();
+                } else {
+                    // 年龄不通过
+                    Toast.makeText(this, "年龄小于12岁，不允许玩游戏", Toast.LENGTH_SHORT).show();
+                }
+            } else {
+                // 人脸识别失败或取消
+                Toast.makeText(this, "人脸识别失败或取消", Toast.LENGTH_SHORT).show();
+            }
+        }
     }
 }
