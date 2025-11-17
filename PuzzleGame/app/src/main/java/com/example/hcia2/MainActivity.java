@@ -8,7 +8,7 @@ import android.graphics.drawable.Drawable;
 import android.os.Handler;
 import android.os.Message;
 import android.print.PrinterId;
-import android.support.v7.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
@@ -20,6 +20,12 @@ import android.widget.TableRow;
 import android.widget.TextView;
 import android.widget.Toast;
 import android.widget.Toolbar;
+
+import android.content.ContentValues;
+import android.content.Intent;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
 
 import java.util.Random;
 import java.util.Timer;
@@ -42,6 +48,9 @@ public class MainActivity extends AppCompatActivity {
     private TextView timeTextView;
     private TableLayout tableLayout;
     private TextView stepTextView;
+
+    private GameRecordDatabase mDatabase;
+    private Button mHistoryButton;
 
     private int time;
     private int step;
@@ -123,9 +132,21 @@ public class MainActivity extends AppCompatActivity {
         levelEditText = (EditText)findViewById(R.id.LevelEditText);
         timeTextView = (TextView)findViewById(R.id.timeTextView);
         stepTextView = (TextView)findViewById(R.id.stepTextView);
+        Button historyButton = findViewById(R.id.historyBtn);
 
+        // Initialize database
+        mDatabase = new GameRecordDatabase(this);
 
         mNewGameButton.setOnClickListener(mNewGameButtonOnClickListener);
+
+        // Set up history button listener
+        historyButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(MainActivity.this, HistoryActivity.class);
+                startActivity(intent);
+            }
+        });
 
         initGames();
         updateGameState();
@@ -272,6 +293,11 @@ public class MainActivity extends AppCompatActivity {
                     mPuzzleTileViews[i][j].setVisibility(View.VISIBLE);
                 }
             }
+
+            // Record game win
+            int score = mPuzzleBoardSize * step * 10 - time;
+            GameRecord record = new GameRecord(System.currentTimeMillis(), mPuzzleBoardSize, time, step, score, "WIN");
+            mDatabase.insertGameRecord(record);
 
             Toast.makeText(MainActivity.this, "You win!", Toast.LENGTH_SHORT).show();
         }
