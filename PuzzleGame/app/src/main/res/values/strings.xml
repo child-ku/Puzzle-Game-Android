@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">HCIA2</string>
+    <string name="image_selection">选择拼图图案</string>
+    <string-array name="image_array">
+        <item>Kitty</item>
+        <item>Duck</item>
+    </string-array>
 </resources>
