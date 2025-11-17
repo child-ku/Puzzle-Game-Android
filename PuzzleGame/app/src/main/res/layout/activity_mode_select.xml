@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ModeSelectActivity">
+
+    <TextView
+        android:id="@+id/textView_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="选择游戏模式"
+        android:textSize="36sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="60dp"/>
+
+    <Button
+        android:id="@+id/btn_classic"
+        android:layout_width="200dp"
+        android:layout_height="60dp"
+        android:text="经典模式"
+        android:textSize="20sp"
+        app:layout_constraintTop_toBottomOf="@+id/textView_title"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="40dp"/>
+
+    <Button
+        android:id="@+id/btn_step_limit"
+        android:layout_width="200dp"
+        android:layout_height="60dp"
+        android:text="步数限制模式"
+        android:textSize="20sp"
+        app:layout_constraintTop_toBottomOf="@+id/btn_classic"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="20dp"/>
+
+    <Button
+        android:id="@+id/btn_time_limit"
+        android:layout_width="200dp"
+        android:layout_height="60dp"
+        android:text="时间限制模式"
+        android:textSize="20sp"
+        app:layout_constraintTop_toBottomOf="@+id/btn_step_limit"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="20dp"/>
+
+    <Button
+        android:id="@+id/btn_reverse"
+        android:layout_width="200dp"
+        android:layout_height="60dp"
+        android:text="逆向拼图模式"
+        android:textSize="20sp"
+        app:layout_constraintTop_toBottomOf="@+id/btn_time_limit"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="20dp"/>
+
+    <Button
+        android:id="@+id/btn_back"
+        android:layout_width="200dp"
+        android:layout_height="60dp"
+        android:text="返回"
+        android:textSize="20sp"
+        app:layout_constraintTop_toBottomOf="@+id/btn_reverse"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="40dp"/>
+
+</android.support.constraint.ConstraintLayout>
