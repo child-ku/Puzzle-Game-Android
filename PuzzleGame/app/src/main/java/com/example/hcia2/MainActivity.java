@@ -1,5 +1,6 @@
 package com.example.hcia2;
 
+import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.BlurMaskFilter;
@@ -7,7 +8,6 @@ import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Handler;
 import android.os.Message;
-import android.print.PrinterId;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.view.Gravity;
@@ -19,7 +19,6 @@ import android.widget.TableLayout;
 import android.widget.TableRow;
 import android.widget.TextView;
 import android.widget.Toast;
-import android.widget.Toolbar;
 
 import java.util.Random;
 import java.util.Timer;
@@ -33,11 +32,12 @@ public class MainActivity extends AppCompatActivity {
     private PuzzleGameState mGameState = PuzzleGameState.NONE;
     private int mPuzzleBoardSize = DEFAULT_BOARD_SIZE;     // n x n
     private PuzzleGameBoard mPuzzleGameBoard;
-    private  PuzzleGameTile puzzleGameTile;
+    private PuzzleGameTile puzzleGameTile;
     private PuzzleGameTileView[][] mPuzzleTileViews;
 
     private TextView mScoreTextView;
     private Button mNewGameButton;
+    private Button mModeSelectButton;
     private EditText levelEditText;
     private TextView timeTextView;
     private TableLayout tableLayout;
@@ -45,6 +45,9 @@ public class MainActivity extends AppCompatActivity {
 
     private int time;
     private int step;
+    private int gameMode = ModeSelectActivity.MODE_CLASSIC; // 默认经典模式
+    private int stepLimit = 100; // 步数限制模式的步数限制
+    private int timeLimit = 300; // 时间限制模式的时间限制（秒）
     private Timer timer = new Timer();
     private TimerTask timerTask = new TimerTask() {
         @Override
@@ -117,15 +120,33 @@ public class MainActivity extends AppCompatActivity {
 
         // TODO: 2019/5/17
 
-        mScoreTextView = (TextView)findViewById(R.id.text_score);
-        tableLayout = (TableLayout)findViewById(R.id.tableLayout);
-        mNewGameButton = (Button)findViewById(R.id.newGameBtn);
-        levelEditText = (EditText)findViewById(R.id.LevelEditText);
-        timeTextView = (TextView)findViewById(R.id.timeTextView);
-        stepTextView = (TextView)findViewById(R.id.stepTextView);
+        mScoreTextView = findViewById(R.id.text_score);
+        tableLayout = findViewById(R.id.tableLayout);
+        mNewGameButton = findViewById(R.id.newGameBtn);
+        levelEditText = findViewById(R.id.LevelEditText);
+        timeTextView = findViewById(R.id.timeTextView);
+        stepTextView = findViewById(R.id.stepTextView);
 
+        // 获取游戏模式
+        Intent intent = getIntent();
+        if (intent != null) {
+            gameMode = intent.getIntExtra(ModeSelectActivity.EXTRA_GAME_MODE, ModeSelectActivity.MODE_CLASSIC);
+        }
 
         mNewGameButton.setOnClickListener(mNewGameButtonOnClickListener);
+
+        // 添加模式选择按钮
+        Button modeSelectButton = new Button(this);
+        modeSelectButton.setText("选择模式");
+        modeSelectButton.setLayoutParams(new TableRow.LayoutParams(TableRow.LayoutParams.WRAP_CONTENT, TableRow.LayoutParams.WRAP_CONTENT));
+        modeSelectButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent modeIntent = new Intent(MainActivity.this, ModeSelectActivity.class);
+                startActivity(modeIntent);
+                finish();
+            }
+        });
 
         initGames();
         updateGameState();
@@ -254,17 +275,52 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void resetEmptyTileLocation(){
-        // TODO: 2019/5/18 右下角置为空方块
+        // 右下角置为空方块（经典、步数限制、时间限制模式）
+        int emptyRow = mPuzzleBoardSize - 1;
+        int emptyCol = mPuzzleBoardSize - 1;
+        
+        // 逆向模式：左上角置为空方块
+        if (gameMode == ModeSelectActivity.MODE_REVERSE) {
+            emptyRow = 0;
+            emptyCol = 0;
+        }
 
-        PuzzleGameTile puzzleGameTile = mPuzzleGameBoard.getTile(mPuzzleBoardSize -1, mPuzzleBoardSize -1);
+        PuzzleGameTile puzzleGameTile = mPuzzleGameBoard.getTile(emptyRow, emptyCol);
         puzzleGameTile.setIsEmpty(true);
-        mPuzzleGameBoard.setTile(puzzleGameTile, mPuzzleBoardSize -1, mPuzzleBoardSize -1);
+        mPuzzleGameBoard.setTile(puzzleGameTile, emptyRow, emptyCol);
     }
 
     private void updateGameState(){
-        // TODO: 2019/5/18  更新方块 处理win的情况 更新分数
+        // 更新方块 处理win的情况 更新分数
 
-        if(hasWonGame() && mGameState == PuzzleGameState.PLAYING){
+        // 检查是否超时（时间限制模式）
+        if (gameMode == ModeSelectActivity.MODE_TIME_LIMIT && mGameState == PuzzleGameState.PLAYING) {
+            if (time >= timeLimit) {
+                mGameState = PuzzleGameState.NONE;
+                Toast.makeText(MainActivity.this, "时间到！游戏失败", Toast.LENGTH_SHORT).show();
+                return;
+            }
+        }
+
+        // 检查步数是否超过限制（步数限制模式）
+        if (gameMode == ModeSelectActivity.MODE_STEP_LIMIT && mGameState == PuzzleGameState.PLAYING) {
+            if (step >= stepLimit) {
+                mGameState = PuzzleGameState.NONE;
+                Toast.makeText(MainActivity.this, "步数已用完！游戏失败", Toast.LENGTH_SHORT).show();
+                return;
+            }
+        }
+
+        boolean won = false;
+        if (gameMode == ModeSelectActivity.MODE_REVERSE) {
+            // 逆向模式：检查是否所有方块都处于逆序状态
+            won = hasLostGame();
+        } else {
+            // 其他模式：检查是否完成拼图
+            won = hasWonGame();
+        }
+
+        if(won && mGameState == PuzzleGameState.PLAYING){
             mGameState = PuzzleGameState.WON;
 
             for(int i = 0; i < mPuzzleBoardSize; i++){
@@ -273,7 +329,63 @@ public class MainActivity extends AppCompatActivity {
                 }
             }
 
-            Toast.makeText(MainActivity.this, "You win!", Toast.LENGTH_SHORT).show();
+            // 展示最优解信息
+            showOptimalSolution();
+        }
+    }
+
+    private boolean hasLostGame(){
+        // 逆向模式：检查是否所有方块都处于逆序状态（除了空白块）
+        int totalTiles = mPuzzleBoardSize * mPuzzleBoardSize;
+        for(int i = 0; i < mPuzzleBoardSize; i++){
+            for(int j = 0; j < mPuzzleBoardSize; j++){
+                PuzzleGameTile tile = mPuzzleGameBoard.getTile(i, j);
+                if (tile.isEmpty()) {
+                    // 空白块应该在左上角
+                    if (i != 0 || j != 0) {
+                        return false;
+                    }
+                } else {
+                    int expectedIndex = totalTiles - 1 - (i * mPuzzleBoardSize + j);
+                    if(tile.getOrderIndex() != expectedIndex){
+                        return false;
+                    }
+                }
+            }
+        }
+        return true;
+    }
+
+    private void showOptimalSolution() {
+        // 根据拼图大小计算最优解步数
+        int optimalSteps = calculateOptimalSteps();
+        String modeName = getModeName();
+        
+        String message = "恭喜！你赢了！\n" +
+                "游戏模式：" + modeName + "\n" +
+                "你的步数：" + step + "\n" +
+                "最优解步数：" + optimalSteps;
+        
+        Toast.makeText(MainActivity.this, message, Toast.LENGTH_LONG).show();
+    }
+
+    private int calculateOptimalSteps() {
+        // 简单的最优解步数估算，根据拼图大小
+        switch (mPuzzleBoardSize) {
+            case 3: return 18;  // 3x3拼图最优解约18步
+            case 4: return 31;  // 4x4拼图最优解约31步
+            case 5: return 80;  // 5x5拼图最优解约80步
+            default: return mPuzzleBoardSize * mPuzzleBoardSize * 5; // 简单估算
+        }
+    }
+
+    private String getModeName() {
+        switch (gameMode) {
+            case ModeSelectActivity.MODE_CLASSIC: return "经典模式";
+            case ModeSelectActivity.MODE_STEP_LIMIT: return "步数限制模式";
+            case ModeSelectActivity.MODE_TIME_LIMIT: return "时间限制模式";
+            case ModeSelectActivity.MODE_REVERSE: return "逆向拼图模式";
+            default: return "未知模式";
         }
     }
 
@@ -310,12 +422,36 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void startNewGame(){
-        // TODO: 2019/5/18  打乱小方块顺序，显示开始信息，修改游戏状态
+        // 打乱小方块顺序，显示开始信息，修改游戏状态
 
-        //如果不在游戏中，需要置右下角为空方块
+        // 如果不在游戏中，需要置右下角为空方块
         if(mGameState != PuzzleGameState.PLAYING){
             resetEmptyTileLocation();
         }
+        
+        // 根据游戏模式设置不同的初始条件
+        switch (gameMode) {
+            case ModeSelectActivity.MODE_STEP_LIMIT:
+                // 步数限制模式：根据难度设置不同的步数限制
+                stepLimit = mPuzzleBoardSize * mPuzzleBoardSize * 5;
+                break;
+            case ModeSelectActivity.MODE_TIME_LIMIT:
+                // 时间限制模式：根据难度设置不同的时间限制
+                timeLimit = mPuzzleBoardSize * mPuzzleBoardSize * 20;
+                break;
+            case ModeSelectActivity.MODE_REVERSE:
+                // 逆向模式：初始状态设置为完成状态，让用户打乱后恢复为逆序
+                // 首先确保拼图是完成状态
+                for (int i = 0; i < mPuzzleBoardSize; i++) {
+                    for (int j = 0; j < mPuzzleBoardSize; j++) {
+                        PuzzleGameTile tile = mPuzzleGameBoard.getTile(i, j);
+                        tile.setOrderIndex(i * mPuzzleBoardSize + j);
+                        tile.setIsEmpty(i == mPuzzleBoardSize - 1 && j == mPuzzleBoardSize - 1);
+                    }
+                }
+                break;
+        }
+        
         shufflePuzzleTiles();
         refreshGameBoardView();
         mGameState = PuzzleGameState.PLAYING;
@@ -328,7 +464,27 @@ public class MainActivity extends AppCompatActivity {
 
         upDateScore();
 
-        Toast.makeText(MainActivity.this, "游戏开始!", Toast.LENGTH_SHORT).show();
+        // 显示当前游戏模式信息
+        String modeInfo = getModeInfo();
+        Toast.makeText(MainActivity.this, modeInfo, Toast.LENGTH_SHORT).show();
+    }
+
+    private String getModeInfo() {
+        String modeInfo = "游戏开始!\n";
+        switch (gameMode) {
+            case ModeSelectActivity.MODE_STEP_LIMIT:
+                modeInfo += "步数限制模式 - 限制步数：" + stepLimit;
+                break;
+            case ModeSelectActivity.MODE_TIME_LIMIT:
+                modeInfo += "时间限制模式 - 限制时间：" + timeLimit + "秒";
+                break;
+            case ModeSelectActivity.MODE_REVERSE:
+                modeInfo += "逆向拼图模式 - 目标：将拼图打乱后恢复为逆序";
+                break;
+            default:
+                modeInfo += "经典模式";
+        }
+        return modeInfo;
     }
 
     private void timeCount(){
