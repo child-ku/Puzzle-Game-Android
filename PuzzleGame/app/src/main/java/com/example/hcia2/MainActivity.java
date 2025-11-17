@@ -5,9 +5,9 @@ import android.graphics.BitmapFactory;
 import android.graphics.BlurMaskFilter;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
+import android.media.MediaPlayer;
 import android.os.Handler;
 import android.os.Message;
-import android.print.PrinterId;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.view.Gravity;
@@ -19,8 +19,8 @@ import android.widget.TableLayout;
 import android.widget.TableRow;
 import android.widget.TextView;
 import android.widget.Toast;
-import android.widget.Toolbar;
 
+import java.util.Calendar;
 import java.util.Random;
 import java.util.Timer;
 import java.util.TimerTask;
@@ -52,6 +52,15 @@ public class MainActivity extends AppCompatActivity {
 
         }
     };
+
+    // 背景音乐
+    private MediaPlayer mediaPlayer;
+    // 游戏时间限制（每天2小时，单位：毫秒）
+    private static final long DAILY_TIME_LIMIT = 2 * 60 * 60 * 1000;
+    // 今天的日期
+    private Calendar today;
+    // 今天已用游戏时间
+    private long todayUsedTime;
 
     //四个方向
     private int[][] dir = {
@@ -124,12 +133,15 @@ public class MainActivity extends AppCompatActivity {
         timeTextView = (TextView)findViewById(R.id.timeTextView);
         stepTextView = (TextView)findViewById(R.id.stepTextView);
 
-
         mNewGameButton.setOnClickListener(mNewGameButtonOnClickListener);
+
+        // 初始化背景音乐
+        initBackgroundMusic();
+        // 初始化游戏时间限制
+        initGameTimeLimit();
 
         initGames();
         updateGameState();
-
     }
 
     private void initGames() {
@@ -309,8 +321,14 @@ public class MainActivity extends AppCompatActivity {
         mScoreTextView.setText(String.valueOf(mPuzzleBoardSize * step * 10 - time));
     }
 
-    private void startNewGame(){
+    private void startNewGame() {
         // TODO: 2019/5/18  打乱小方块顺序，显示开始信息，修改游戏状态
+        
+        // 检查游戏时间是否超过限制
+        if (isTimeLimitExceeded()) {
+            Toast.makeText(MainActivity.this, "今天游戏时间已达2小时，明天再玩吧!", Toast.LENGTH_LONG).show();
+            return;
+        }
 
         //如果不在游戏中，需要置右下角为空方块
         if(mGameState != PuzzleGameState.PLAYING){
@@ -346,6 +364,47 @@ public class MainActivity extends AppCompatActivity {
             }
         }).start();
     }
+            public void run() {
+                while(mGameState == PuzzleGameState.PLAYING){
+                    try{
+                        Thread.sleep(1000);    // 1s
+                        handler.sendEmptyMessage(1);
+                    }catch (InterruptedException e){
+                        e.printStackTrace();
+                    }
+                }
+            }
+        }).start();
+    }
+    private void timeCount(){        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                while(mGameState == PuzzleGameState.PLAYING){
+                    try{
+                        Thread.sleep(1000);    // 1s
+                        // 检查游戏时间限制
+                        todayUsedTime += 1000;
+                        updateTodayUsedTime();
+                        
+                        if (isTimeLimitExceeded()) {
+                            // 超过时间限制，结束游戏
+                            runOnUiThread(new Runnable() {
+                                @Override
+                                public void run() {
+                                    mGameState = PuzzleGameState.NONE;
+                                    Toast.makeText(MainActivity.this, "今天游戏时间已达2小时，游戏结束!", Toast.LENGTH_LONG).show();
+                                }
+                            });
+                            return;
+                        }
+                        handler.sendEmptyMessage(1);
+                    }catch (InterruptedException e){
+                        e.printStackTrace();
+                    }
+                }
+            }
+        }).start();
+    }
     private Handler handler = new Handler(){
         @Override
         public void handleMessage(Message message) {
@@ -360,6 +419,94 @@ public class MainActivity extends AppCompatActivity {
             }
         }
     };
+
+    // 初始化背景音乐
+    private void initBackgroundMusic() {
+        try {
+            // 尝试加载背景音乐文件
+            int musicResource = getResources().getIdentifier("bg_music", "raw", getPackageName());
+            if (musicResource != 0) {
+                mediaPlayer = MediaPlayer.create(this, musicResource);
+                mediaPlayer.setLooping(true); // 设置循环播放
+                mediaPlayer.start(); // 开始播放
+            } else {
+                // 音乐文件不存在，不播放音乐
+                mediaPlayer = null;
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            mediaPlayer = null;
+        }
+    }
+
+    // 初始化游戏时间限制
+    private void initGameTimeLimit() {
+        today = Calendar.getInstance();
+        // 从SharedPreferences中读取今天已用游戏时间
+        SharedPreferences sharedPreferences = getSharedPreferences("GameTime", MODE_PRIVATE);
+        
+        // 获取今天的日期（年-月-日）
+        int year = today.get(Calendar.YEAR);
+        int month = today.get(Calendar.MONTH);
+        int day = today.get(Calendar.DAY_OF_MONTH);
+        String todayDate = year + "-" + month + "-" + day;
+        
+        // 获取保存的日期和已用时间
+        String savedDate = sharedPreferences.getString("todayDate", "");
+        todayUsedTime = sharedPreferences.getLong("todayUsedTime", 0);
+        
+        // 如果保存的日期不是今天，重置已用时间
+        if (!todayDate.equals(savedDate)) {
+            todayUsedTime = 0;
+        }
+    }
+
+    // 检查游戏时间是否超过限制
+    private boolean isTimeLimitExceeded() {
+        return todayUsedTime >= DAILY_TIME_LIMIT;
+    }
+
+    // 更新今天已用游戏时间
+    private void updateTodayUsedTime() {
+        SharedPreferences sharedPreferences = getSharedPreferences("GameTime", MODE_PRIVATE);
+        SharedPreferences.Editor editor = sharedPreferences.edit();
+        
+        // 获取今天的日期（年-月-日）
+        int year = today.get(Calendar.YEAR);
+        int month = today.get(Calendar.MONTH);
+        int day = today.get(Calendar.DAY_OF_MONTH);
+        String todayDate = year + "-" + month + "-" + day;
+        
+        // 保存日期和已用时间
+        editor.putString("todayDate", todayDate);
+        editor.putLong("todayUsedTime", todayUsedTime);
+        editor.apply();
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        if (mediaPlayer != null && mediaPlayer.isPlaying()) {
+            mediaPlayer.pause(); // 暂停音乐
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (mediaPlayer != null && !mediaPlayer.isPlaying()) {
+            mediaPlayer.start(); // 继续播放音乐
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (mediaPlayer != null) {
+            mediaPlayer.stop(); // 停止音乐
+            mediaPlayer.release(); // 释放资源
+        }
+    }
 
     private void setLevel(){
         int level = Integer.parseInt(levelEditText.getText().toString());
