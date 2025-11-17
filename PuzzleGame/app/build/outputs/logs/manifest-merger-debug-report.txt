@@ -1,0 +1,333 @@
+-- Merging decision tree log ---
+manifest
+ADDED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml:2:1-33:12
+INJECTED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml:2:1-33:12
+INJECTED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml:2:1-33:12
+INJECTED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml:2:1-33:12
+MERGED from [androidx.appcompat:appcompat:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\7bcca5cb711898a3d961b353c1326716\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.constraintlayout:constraintlayout:1.1.3] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\79be9a1182d9a326880bc60017ee6ab1\AndroidManifest.xml:2:1-11:12
+MERGED from [com.google.android.gms:play-services-mlkit-face-detection:16.1.5] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\a05789fe44a5248192a1b12cfb87828a\AndroidManifest.xml:2:1-18:12
+MERGED from [com.google.mlkit:vision-common:16.3.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\ee649cf732fd36934ed170d55292873d\AndroidManifest.xml:2:1-18:12
+MERGED from [com.google.mlkit:common:17.1.1] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\801299187f35568711b88dad551bec71\AndroidManifest.xml:2:1-26:12
+MERGED from [com.google.android.gms:play-services-clearcut:17.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\10b1f65affaff6a2791abaab50feebfa\AndroidManifest.xml:17:1-24:12
+MERGED from [com.google.android.gms:play-services-phenotype:17.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\0108397e4b7da8bfaad96ff4785de5ad\AndroidManifest.xml:17:1-24:12
+MERGED from [com.google.android.gms:play-services-base:17.6.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\51300e68ad1a6760668958a8152dd273\AndroidManifest.xml:17:1-29:12
+MERGED from [com.google.android.gms:play-services-tasks:17.2.1] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\8970f7d9f5fd1d01ac83f2975dfddcb9\AndroidManifest.xml:2:1-9:12
+MERGED from [com.google.android.gms:play-services-basement:17.6.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\f20c3ce32e37acab81b90305a8106e79\AndroidManifest.xml:17:1-28:12
+MERGED from [androidx.fragment:fragment:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\024becff312d6af08326c49deb6d7ff8\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\8440e5a48038a2b5a33716cff1543675\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.legacy:legacy-support-core-ui:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\ea2cae1491fbd879d7d9b6c7dc43c611\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\eca4b02b426de2bd3fc80ec0a7285bfb\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.vectordrawable:vectordrawable:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\53a0bb28f90240d060de1855db1bf776\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.loader:loader:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\0c812570575798f3da320e6412b96dcb\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.viewpager:viewpager:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\32a599b46f3153e90b9e6411421efd18\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\24480554a84abaf62c1b12d1e04926ca\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.drawerlayout:drawerlayout:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\82b1ab6bad2b7554f74078a56a15cfdf\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.slidingpanelayout:slidingpanelayout:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\ab726e22cf12d9a45da8dccd6b735d59\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.customview:customview:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\b06505385174af4bad57e13182bc5211\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.swiperefreshlayout:swiperefreshlayout:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\05bbaedbd7da0e5c7112e2d6cca40016\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.asynclayoutinflater:asynclayoutinflater:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\4b9aa6b43c7bc05fd4845f0d87e14292\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.core:core:1.2.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\2803d7917b9cd99dda075267d6c574f8\AndroidManifest.xml:17:1-26:12
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\f2e14df0950f697c4bab8980fa6e52c8\AndroidManifest.xml:17:1-27:12
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\227da44066c72f7ed39146f496d8ef2a\AndroidManifest.xml:17:1-22:12
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.2] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\adb0602de2a4aa7283a53d57b52a3f3f\AndroidManifest.xml:15:1-38:12
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.5] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\220aeaccc5f1be6fcdf53df9b1c9a064\AndroidManifest.xml:15:1-41:12
+MERGED from [com.google.android.datatransport:transport-api:2.2.1] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\5fa71cc17044d2ab693480db1b817d0b\AndroidManifest.xml:15:1-22:12
+MERGED from [com.google.firebase:firebase-components:16.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\378c8c5d4ec5520656795dd1f5788f69\AndroidManifest.xml:15:1-23:12
+MERGED from [com.google.firebase:firebase-encoders-json:17.1.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\fa85cbac16fa649c9bad83a5f8670e79\AndroidManifest.xml:15:1-23:12
+MERGED from [androidx.documentfile:documentfile:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\80c46faaea234cea68820731573261e1\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\951f53f422a96235d6b0608a25a95d2c\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.print:print:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\b35e591d63259759a155549991c2660d\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\7ef0731a3435e6a3569082503fe5d6de\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.exifinterface:exifinterface:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\d7aa52f610d840ae96665ec744fcf570\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\e246db193c99dfbaa59d102b7c7c833a\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\e827078a92b8b9cd659a80f63bcace23\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\846af94bb01551f4808b02c2288a1a64\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\24fcdaf53255cde42722f8a4ed9946b7\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.arch.core:core-runtime:2.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\2a4269d6c01fd81b52a361ee6a9d1d70\AndroidManifest.xml:17:1-22:12
+INJECTED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml:2:1-33:12
+INJECTED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml:2:1-33:12
+INJECTED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml:2:1-33:12
+	package
+		ADDED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml:4:5-32
+		INJECTED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml
+		INJECTED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml
+	android:versionName
+		INJECTED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml
+		ADDED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml:2:1-33:12
+		INJECTED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml
+	xmlns:tools
+		ADDED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml:3:5-51
+	android:versionCode
+		INJECTED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml
+		ADDED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml:2:1-33:12
+		INJECTED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml
+	xmlns:android
+		ADDED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml:2:11-69
+uses-permission#android.permission.CAMERA
+ADDED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml:7:5-65
+	android:name
+		ADDED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml:7:22-62
+uses-permission#android.permission.WRITE_EXTERNAL_STORAGE
+ADDED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml:9:5-81
+	android:name
+		ADDED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml:9:22-78
+uses-permission#android.permission.READ_EXTERNAL_STORAGE
+ADDED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml:10:5-80
+	android:name
+		ADDED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml:10:22-77
+uses-permission#android.permission.INTERNET
+ADDED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml:12:5-67
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.2] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\adb0602de2a4aa7283a53d57b52a3f3f\AndroidManifest.xml:26:5-67
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.2] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\adb0602de2a4aa7283a53d57b52a3f3f\AndroidManifest.xml:26:5-67
+	android:name
+		ADDED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml:12:22-64
+application
+ADDED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml:14:5-31:19
+MERGED from [androidx.constraintlayout:constraintlayout:1.1.3] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\79be9a1182d9a326880bc60017ee6ab1\AndroidManifest.xml:9:5-20
+MERGED from [androidx.constraintlayout:constraintlayout:1.1.3] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\79be9a1182d9a326880bc60017ee6ab1\AndroidManifest.xml:9:5-20
+MERGED from [com.google.android.gms:play-services-mlkit-face-detection:16.1.5] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\a05789fe44a5248192a1b12cfb87828a\AndroidManifest.xml:8:5-16:19
+MERGED from [com.google.android.gms:play-services-mlkit-face-detection:16.1.5] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\a05789fe44a5248192a1b12cfb87828a\AndroidManifest.xml:8:5-16:19
+MERGED from [com.google.mlkit:vision-common:16.3.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\ee649cf732fd36934ed170d55292873d\AndroidManifest.xml:8:5-16:19
+MERGED from [com.google.mlkit:vision-common:16.3.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\ee649cf732fd36934ed170d55292873d\AndroidManifest.xml:8:5-16:19
+MERGED from [com.google.mlkit:common:17.1.1] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\801299187f35568711b88dad551bec71\AndroidManifest.xml:8:5-24:19
+MERGED from [com.google.mlkit:common:17.1.1] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\801299187f35568711b88dad551bec71\AndroidManifest.xml:8:5-24:19
+MERGED from [com.google.android.gms:play-services-clearcut:17.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\10b1f65affaff6a2791abaab50feebfa\AndroidManifest.xml:22:5-20
+MERGED from [com.google.android.gms:play-services-clearcut:17.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\10b1f65affaff6a2791abaab50feebfa\AndroidManifest.xml:22:5-20
+MERGED from [com.google.android.gms:play-services-phenotype:17.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\0108397e4b7da8bfaad96ff4785de5ad\AndroidManifest.xml:22:5-20
+MERGED from [com.google.android.gms:play-services-phenotype:17.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\0108397e4b7da8bfaad96ff4785de5ad\AndroidManifest.xml:22:5-20
+MERGED from [com.google.android.gms:play-services-base:17.6.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\51300e68ad1a6760668958a8152dd273\AndroidManifest.xml:22:5-27:19
+MERGED from [com.google.android.gms:play-services-base:17.6.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\51300e68ad1a6760668958a8152dd273\AndroidManifest.xml:22:5-27:19
+MERGED from [com.google.android.gms:play-services-tasks:17.2.1] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\8970f7d9f5fd1d01ac83f2975dfddcb9\AndroidManifest.xml:7:5-20
+MERGED from [com.google.android.gms:play-services-tasks:17.2.1] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\8970f7d9f5fd1d01ac83f2975dfddcb9\AndroidManifest.xml:7:5-20
+MERGED from [com.google.android.gms:play-services-basement:17.6.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\f20c3ce32e37acab81b90305a8106e79\AndroidManifest.xml:22:5-26:19
+MERGED from [com.google.android.gms:play-services-basement:17.6.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\f20c3ce32e37acab81b90305a8106e79\AndroidManifest.xml:22:5-26:19
+MERGED from [androidx.core:core:1.2.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\2803d7917b9cd99dda075267d6c574f8\AndroidManifest.xml:24:5-89
+MERGED from [androidx.core:core:1.2.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\2803d7917b9cd99dda075267d6c574f8\AndroidManifest.xml:24:5-89
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\f2e14df0950f697c4bab8980fa6e52c8\AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\f2e14df0950f697c4bab8980fa6e52c8\AndroidManifest.xml:24:5-25:19
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.2] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\adb0602de2a4aa7283a53d57b52a3f3f\AndroidManifest.xml:28:5-36:19
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.2] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\adb0602de2a4aa7283a53d57b52a3f3f\AndroidManifest.xml:28:5-36:19
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.5] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\220aeaccc5f1be6fcdf53df9b1c9a064\AndroidManifest.xml:25:5-39:19
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.5] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\220aeaccc5f1be6fcdf53df9b1c9a064\AndroidManifest.xml:25:5-39:19
+	android:supportsRtl
+		ADDED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml:21:9-35
+	android:label
+		ADDED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml:19:9-41
+	android:appComponentFactory
+		ADDED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml:16:9-77
+		REJECTED from [androidx.core:core:1.2.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\2803d7917b9cd99dda075267d6c574f8\AndroidManifest.xml:24:18-86
+	android:roundIcon
+		ADDED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml:20:9-54
+	android:icon
+		ADDED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml:18:9-43
+	android:allowBackup
+		ADDED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml:15:9-35
+	android:theme
+		ADDED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml:22:9-40
+	tools:replace
+		ADDED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml:17:9-52
+activity#com.example.hcia2.MainActivity
+ADDED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml:23:9-29:20
+	android:name
+		ADDED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml:23:19-47
+intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
+ADDED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml:24:13-28:29
+action#android.intent.action.MAIN
+ADDED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml:25:17-69
+	android:name
+		ADDED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml:25:25-66
+category#android.intent.category.LAUNCHER
+ADDED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml:27:17-77
+	android:name
+		ADDED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml:27:27-74
+activity#com.example.hcia2.FaceRecognitionActivity
+ADDED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml:30:9-61
+	android:name
+		ADDED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml:30:19-58
+uses-sdk
+INJECTED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml
+INJECTED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml
+MERGED from [androidx.appcompat:appcompat:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\7bcca5cb711898a3d961b353c1326716\AndroidManifest.xml:20:5-44
+MERGED from [androidx.appcompat:appcompat:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\7bcca5cb711898a3d961b353c1326716\AndroidManifest.xml:20:5-44
+MERGED from [androidx.constraintlayout:constraintlayout:1.1.3] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\79be9a1182d9a326880bc60017ee6ab1\AndroidManifest.xml:5:5-7:41
+MERGED from [androidx.constraintlayout:constraintlayout:1.1.3] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\79be9a1182d9a326880bc60017ee6ab1\AndroidManifest.xml:5:5-7:41
+MERGED from [com.google.android.gms:play-services-mlkit-face-detection:16.1.5] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\a05789fe44a5248192a1b12cfb87828a\AndroidManifest.xml:6:5-44
+MERGED from [com.google.android.gms:play-services-mlkit-face-detection:16.1.5] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\a05789fe44a5248192a1b12cfb87828a\AndroidManifest.xml:6:5-44
+MERGED from [com.google.mlkit:vision-common:16.3.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\ee649cf732fd36934ed170d55292873d\AndroidManifest.xml:6:5-44
+MERGED from [com.google.mlkit:vision-common:16.3.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\ee649cf732fd36934ed170d55292873d\AndroidManifest.xml:6:5-44
+MERGED from [com.google.mlkit:common:17.1.1] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\801299187f35568711b88dad551bec71\AndroidManifest.xml:6:5-44
+MERGED from [com.google.mlkit:common:17.1.1] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\801299187f35568711b88dad551bec71\AndroidManifest.xml:6:5-44
+MERGED from [com.google.android.gms:play-services-clearcut:17.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\10b1f65affaff6a2791abaab50feebfa\AndroidManifest.xml:20:5-44
+MERGED from [com.google.android.gms:play-services-clearcut:17.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\10b1f65affaff6a2791abaab50feebfa\AndroidManifest.xml:20:5-44
+MERGED from [com.google.android.gms:play-services-phenotype:17.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\0108397e4b7da8bfaad96ff4785de5ad\AndroidManifest.xml:20:5-44
+MERGED from [com.google.android.gms:play-services-phenotype:17.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\0108397e4b7da8bfaad96ff4785de5ad\AndroidManifest.xml:20:5-44
+MERGED from [com.google.android.gms:play-services-base:17.6.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\51300e68ad1a6760668958a8152dd273\AndroidManifest.xml:20:5-44
+MERGED from [com.google.android.gms:play-services-base:17.6.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\51300e68ad1a6760668958a8152dd273\AndroidManifest.xml:20:5-44
+MERGED from [com.google.android.gms:play-services-tasks:17.2.1] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\8970f7d9f5fd1d01ac83f2975dfddcb9\AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-tasks:17.2.1] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\8970f7d9f5fd1d01ac83f2975dfddcb9\AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-basement:17.6.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\f20c3ce32e37acab81b90305a8106e79\AndroidManifest.xml:20:5-44
+MERGED from [com.google.android.gms:play-services-basement:17.6.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\f20c3ce32e37acab81b90305a8106e79\AndroidManifest.xml:20:5-44
+MERGED from [androidx.fragment:fragment:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\024becff312d6af08326c49deb6d7ff8\AndroidManifest.xml:20:5-44
+MERGED from [androidx.fragment:fragment:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\024becff312d6af08326c49deb6d7ff8\AndroidManifest.xml:20:5-44
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\8440e5a48038a2b5a33716cff1543675\AndroidManifest.xml:20:5-44
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\8440e5a48038a2b5a33716cff1543675\AndroidManifest.xml:20:5-44
+MERGED from [androidx.legacy:legacy-support-core-ui:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\ea2cae1491fbd879d7d9b6c7dc43c611\AndroidManifest.xml:20:5-44
+MERGED from [androidx.legacy:legacy-support-core-ui:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\ea2cae1491fbd879d7d9b6c7dc43c611\AndroidManifest.xml:20:5-44
+MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\eca4b02b426de2bd3fc80ec0a7285bfb\AndroidManifest.xml:20:5-44
+MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\eca4b02b426de2bd3fc80ec0a7285bfb\AndroidManifest.xml:20:5-44
+MERGED from [androidx.vectordrawable:vectordrawable:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\53a0bb28f90240d060de1855db1bf776\AndroidManifest.xml:20:5-44
+MERGED from [androidx.vectordrawable:vectordrawable:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\53a0bb28f90240d060de1855db1bf776\AndroidManifest.xml:20:5-44
+MERGED from [androidx.loader:loader:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\0c812570575798f3da320e6412b96dcb\AndroidManifest.xml:20:5-44
+MERGED from [androidx.loader:loader:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\0c812570575798f3da320e6412b96dcb\AndroidManifest.xml:20:5-44
+MERGED from [androidx.viewpager:viewpager:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\32a599b46f3153e90b9e6411421efd18\AndroidManifest.xml:20:5-44
+MERGED from [androidx.viewpager:viewpager:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\32a599b46f3153e90b9e6411421efd18\AndroidManifest.xml:20:5-44
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\24480554a84abaf62c1b12d1e04926ca\AndroidManifest.xml:20:5-44
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\24480554a84abaf62c1b12d1e04926ca\AndroidManifest.xml:20:5-44
+MERGED from [androidx.drawerlayout:drawerlayout:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\82b1ab6bad2b7554f74078a56a15cfdf\AndroidManifest.xml:20:5-44
+MERGED from [androidx.drawerlayout:drawerlayout:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\82b1ab6bad2b7554f74078a56a15cfdf\AndroidManifest.xml:20:5-44
+MERGED from [androidx.slidingpanelayout:slidingpanelayout:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\ab726e22cf12d9a45da8dccd6b735d59\AndroidManifest.xml:20:5-44
+MERGED from [androidx.slidingpanelayout:slidingpanelayout:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\ab726e22cf12d9a45da8dccd6b735d59\AndroidManifest.xml:20:5-44
+MERGED from [androidx.customview:customview:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\b06505385174af4bad57e13182bc5211\AndroidManifest.xml:20:5-44
+MERGED from [androidx.customview:customview:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\b06505385174af4bad57e13182bc5211\AndroidManifest.xml:20:5-44
+MERGED from [androidx.swiperefreshlayout:swiperefreshlayout:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\05bbaedbd7da0e5c7112e2d6cca40016\AndroidManifest.xml:20:5-44
+MERGED from [androidx.swiperefreshlayout:swiperefreshlayout:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\05bbaedbd7da0e5c7112e2d6cca40016\AndroidManifest.xml:20:5-44
+MERGED from [androidx.asynclayoutinflater:asynclayoutinflater:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\4b9aa6b43c7bc05fd4845f0d87e14292\AndroidManifest.xml:20:5-44
+MERGED from [androidx.asynclayoutinflater:asynclayoutinflater:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\4b9aa6b43c7bc05fd4845f0d87e14292\AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core:1.2.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\2803d7917b9cd99dda075267d6c574f8\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.core:core:1.2.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\2803d7917b9cd99dda075267d6c574f8\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\f2e14df0950f697c4bab8980fa6e52c8\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\f2e14df0950f697c4bab8980fa6e52c8\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\227da44066c72f7ed39146f496d8ef2a\AndroidManifest.xml:20:5-44
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\227da44066c72f7ed39146f496d8ef2a\AndroidManifest.xml:20:5-44
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.2] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\adb0602de2a4aa7283a53d57b52a3f3f\AndroidManifest.xml:19:5-21:41
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.2] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\adb0602de2a4aa7283a53d57b52a3f3f\AndroidManifest.xml:19:5-21:41
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.5] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\220aeaccc5f1be6fcdf53df9b1c9a064\AndroidManifest.xml:18:5-20:41
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.5] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\220aeaccc5f1be6fcdf53df9b1c9a064\AndroidManifest.xml:18:5-20:41
+MERGED from [com.google.android.datatransport:transport-api:2.2.1] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\5fa71cc17044d2ab693480db1b817d0b\AndroidManifest.xml:18:5-20:41
+MERGED from [com.google.android.datatransport:transport-api:2.2.1] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\5fa71cc17044d2ab693480db1b817d0b\AndroidManifest.xml:18:5-20:41
+MERGED from [com.google.firebase:firebase-components:16.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\378c8c5d4ec5520656795dd1f5788f69\AndroidManifest.xml:19:5-21:41
+MERGED from [com.google.firebase:firebase-components:16.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\378c8c5d4ec5520656795dd1f5788f69\AndroidManifest.xml:19:5-21:41
+MERGED from [com.google.firebase:firebase-encoders-json:17.1.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\fa85cbac16fa649c9bad83a5f8670e79\AndroidManifest.xml:19:5-21:41
+MERGED from [com.google.firebase:firebase-encoders-json:17.1.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\fa85cbac16fa649c9bad83a5f8670e79\AndroidManifest.xml:19:5-21:41
+MERGED from [androidx.documentfile:documentfile:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\80c46faaea234cea68820731573261e1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.documentfile:documentfile:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\80c46faaea234cea68820731573261e1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\951f53f422a96235d6b0608a25a95d2c\AndroidManifest.xml:20:5-44
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\951f53f422a96235d6b0608a25a95d2c\AndroidManifest.xml:20:5-44
+MERGED from [androidx.print:print:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\b35e591d63259759a155549991c2660d\AndroidManifest.xml:20:5-44
+MERGED from [androidx.print:print:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\b35e591d63259759a155549991c2660d\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\7ef0731a3435e6a3569082503fe5d6de\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\7ef0731a3435e6a3569082503fe5d6de\AndroidManifest.xml:20:5-44
+MERGED from [androidx.exifinterface:exifinterface:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\d7aa52f610d840ae96665ec744fcf570\AndroidManifest.xml:20:5-44
+MERGED from [androidx.exifinterface:exifinterface:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\d7aa52f610d840ae96665ec744fcf570\AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\e246db193c99dfbaa59d102b7c7c833a\AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\e246db193c99dfbaa59d102b7c7c833a\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\e827078a92b8b9cd659a80f63bcace23\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\e827078a92b8b9cd659a80f63bcace23\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\846af94bb01551f4808b02c2288a1a64\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\846af94bb01551f4808b02c2288a1a64\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\24fcdaf53255cde42722f8a4ed9946b7\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\24fcdaf53255cde42722f8a4ed9946b7\AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\2a4269d6c01fd81b52a361ee6a9d1d70\AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.0.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\2a4269d6c01fd81b52a361ee6a9d1d70\AndroidManifest.xml:20:5-44
+INJECTED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml
+INJECTED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml
+	android:targetSdkVersion
+		INJECTED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml
+		ADDED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml
+		INJECTED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml
+		ADDED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml
+		INJECTED from G:\child\trae\Puzzle-Game-Android\PuzzleGame\app\src\main\AndroidManifest.xml
+service#com.google.mlkit.common.internal.MlKitComponentDiscoveryService
+ADDED from [com.google.android.gms:play-services-mlkit-face-detection:16.1.5] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\a05789fe44a5248192a1b12cfb87828a\AndroidManifest.xml:9:9-15:19
+MERGED from [com.google.mlkit:vision-common:16.3.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\ee649cf732fd36934ed170d55292873d\AndroidManifest.xml:9:9-15:19
+MERGED from [com.google.mlkit:vision-common:16.3.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\ee649cf732fd36934ed170d55292873d\AndroidManifest.xml:9:9-15:19
+MERGED from [com.google.mlkit:common:17.1.1] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\801299187f35568711b88dad551bec71\AndroidManifest.xml:15:9-23:19
+MERGED from [com.google.mlkit:common:17.1.1] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\801299187f35568711b88dad551bec71\AndroidManifest.xml:15:9-23:19
+	android:exported
+		ADDED from [com.google.android.gms:play-services-mlkit-face-detection:16.1.5] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\a05789fe44a5248192a1b12cfb87828a\AndroidManifest.xml:11:13-37
+	tools:targetApi
+		ADDED from [com.google.mlkit:common:17.1.1] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\801299187f35568711b88dad551bec71\AndroidManifest.xml:19:13-32
+	android:directBootAware
+		ADDED from [com.google.mlkit:common:17.1.1] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\801299187f35568711b88dad551bec71\AndroidManifest.xml:17:13-43
+	android:name
+		ADDED from [com.google.android.gms:play-services-mlkit-face-detection:16.1.5] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\a05789fe44a5248192a1b12cfb87828a\AndroidManifest.xml:10:13-91
+meta-data#com.google.firebase.components:com.google.mlkit.vision.face.internal.FaceRegistrar
+ADDED from [com.google.android.gms:play-services-mlkit-face-detection:16.1.5] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\a05789fe44a5248192a1b12cfb87828a\AndroidManifest.xml:12:13-14:85
+	android:value
+		ADDED from [com.google.android.gms:play-services-mlkit-face-detection:16.1.5] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\a05789fe44a5248192a1b12cfb87828a\AndroidManifest.xml:14:17-82
+	android:name
+		ADDED from [com.google.android.gms:play-services-mlkit-face-detection:16.1.5] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\a05789fe44a5248192a1b12cfb87828a\AndroidManifest.xml:13:17-114
+meta-data#com.google.firebase.components:com.google.mlkit.vision.common.internal.VisionCommonRegistrar
+ADDED from [com.google.mlkit:vision-common:16.3.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\ee649cf732fd36934ed170d55292873d\AndroidManifest.xml:12:13-14:85
+	android:value
+		ADDED from [com.google.mlkit:vision-common:16.3.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\ee649cf732fd36934ed170d55292873d\AndroidManifest.xml:14:17-82
+	android:name
+		ADDED from [com.google.mlkit:vision-common:16.3.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\ee649cf732fd36934ed170d55292873d\AndroidManifest.xml:13:17-124
+provider#com.google.mlkit.common.internal.MlKitInitProvider
+ADDED from [com.google.mlkit:common:17.1.1] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\801299187f35568711b88dad551bec71\AndroidManifest.xml:9:9-13:38
+	android:authorities
+		ADDED from [com.google.mlkit:common:17.1.1] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\801299187f35568711b88dad551bec71\AndroidManifest.xml:11:13-69
+	android:exported
+		ADDED from [com.google.mlkit:common:17.1.1] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\801299187f35568711b88dad551bec71\AndroidManifest.xml:12:13-37
+	android:initOrder
+		ADDED from [com.google.mlkit:common:17.1.1] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\801299187f35568711b88dad551bec71\AndroidManifest.xml:13:13-35
+	android:name
+		ADDED from [com.google.mlkit:common:17.1.1] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\801299187f35568711b88dad551bec71\AndroidManifest.xml:10:13-78
+meta-data#com.google.firebase.components:com.google.mlkit.common.internal.CommonComponentRegistrar
+ADDED from [com.google.mlkit:common:17.1.1] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\801299187f35568711b88dad551bec71\AndroidManifest.xml:20:13-22:85
+	android:value
+		ADDED from [com.google.mlkit:common:17.1.1] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\801299187f35568711b88dad551bec71\AndroidManifest.xml:22:17-82
+	android:name
+		ADDED from [com.google.mlkit:common:17.1.1] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\801299187f35568711b88dad551bec71\AndroidManifest.xml:21:17-120
+activity#com.google.android.gms.common.api.GoogleApiActivity
+ADDED from [com.google.android.gms:play-services-base:17.6.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\51300e68ad1a6760668958a8152dd273\AndroidManifest.xml:23:9-26:75
+	android:exported
+		ADDED from [com.google.android.gms:play-services-base:17.6.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\51300e68ad1a6760668958a8152dd273\AndroidManifest.xml:25:13-37
+	android:theme
+		ADDED from [com.google.android.gms:play-services-base:17.6.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\51300e68ad1a6760668958a8152dd273\AndroidManifest.xml:26:13-72
+	android:name
+		ADDED from [com.google.android.gms:play-services-base:17.6.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\51300e68ad1a6760668958a8152dd273\AndroidManifest.xml:24:13-79
+meta-data#com.google.android.gms.version
+ADDED from [com.google.android.gms:play-services-basement:17.6.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\f20c3ce32e37acab81b90305a8106e79\AndroidManifest.xml:23:9-25:69
+	android:value
+		ADDED from [com.google.android.gms:play-services-basement:17.6.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\f20c3ce32e37acab81b90305a8106e79\AndroidManifest.xml:25:13-66
+	android:name
+		ADDED from [com.google.android.gms:play-services-basement:17.6.0] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\f20c3ce32e37acab81b90305a8106e79\AndroidManifest.xml:24:13-58
+uses-permission#android.permission.ACCESS_NETWORK_STATE
+ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.2] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\adb0602de2a4aa7283a53d57b52a3f3f\AndroidManifest.xml:25:5-79
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.5] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\220aeaccc5f1be6fcdf53df9b1c9a064\AndroidManifest.xml:22:5-79
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.5] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\220aeaccc5f1be6fcdf53df9b1c9a064\AndroidManifest.xml:22:5-79
+	android:name
+		ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.2] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\adb0602de2a4aa7283a53d57b52a3f3f\AndroidManifest.xml:25:22-76
+service#com.google.android.datatransport.runtime.backends.TransportBackendDiscovery
+ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.2] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\adb0602de2a4aa7283a53d57b52a3f3f\AndroidManifest.xml:29:9-35:19
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.5] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\220aeaccc5f1be6fcdf53df9b1c9a064\AndroidManifest.xml:36:9-38:40
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.5] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\220aeaccc5f1be6fcdf53df9b1c9a064\AndroidManifest.xml:36:9-38:40
+	android:exported
+		ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.2] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\adb0602de2a4aa7283a53d57b52a3f3f\AndroidManifest.xml:31:13-37
+	android:name
+		ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.2] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\adb0602de2a4aa7283a53d57b52a3f3f\AndroidManifest.xml:30:13-103
+meta-data#backend:com.google.android.datatransport.cct.CctBackendFactory
+ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.2] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\adb0602de2a4aa7283a53d57b52a3f3f\AndroidManifest.xml:32:13-34:39
+	android:value
+		ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.2] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\adb0602de2a4aa7283a53d57b52a3f3f\AndroidManifest.xml:34:17-36
+	android:name
+		ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.2] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\adb0602de2a4aa7283a53d57b52a3f3f\AndroidManifest.xml:33:17-94
+service#com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService
+ADDED from [com.google.android.datatransport:transport-runtime:2.2.5] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\220aeaccc5f1be6fcdf53df9b1c9a064\AndroidManifest.xml:26:9-30:19
+	android:exported
+		ADDED from [com.google.android.datatransport:transport-runtime:2.2.5] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\220aeaccc5f1be6fcdf53df9b1c9a064\AndroidManifest.xml:28:13-37
+	android:permission
+		ADDED from [com.google.android.datatransport:transport-runtime:2.2.5] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\220aeaccc5f1be6fcdf53df9b1c9a064\AndroidManifest.xml:29:13-69
+	android:name
+		ADDED from [com.google.android.datatransport:transport-runtime:2.2.5] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\220aeaccc5f1be6fcdf53df9b1c9a064\AndroidManifest.xml:27:13-117
+receiver#com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver
+ADDED from [com.google.android.datatransport:transport-runtime:2.2.5] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\220aeaccc5f1be6fcdf53df9b1c9a064\AndroidManifest.xml:32:9-34:40
+	android:exported
+		ADDED from [com.google.android.datatransport:transport-runtime:2.2.5] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\220aeaccc5f1be6fcdf53df9b1c9a064\AndroidManifest.xml:34:13-37
+	android:name
+		ADDED from [com.google.android.datatransport:transport-runtime:2.2.5] C:\Users\asus\.gradle\caches\transforms-2\files-2.1\220aeaccc5f1be6fcdf53df9b1c9a064\AndroidManifest.xml:33:13-132

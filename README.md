@@ -14,3 +14,10 @@
 * 可以修改难度为 n x n (n > 3)，已实现。
 * 出错处理：输入限制为数字且必须大于等于3，否则会有提示。
 * 函数内有必要的注释。
+* 新增游戏提示功能：每次游戏最多3次提示，点击Hint按钮可以高亮显示可移动的方块
+* 新增用户选择拼图图案功能：可以通过Spinner选择不同的拼图图案（Kitty或Duck）
+
+## 编译运行
+1. 确保已安装Android SDK
+2. 修改PuzzleGame/local.properties文件，将sdk.dir配置为正确的Android SDK路径
+3. 使用Android Studio打开项目并编译运行

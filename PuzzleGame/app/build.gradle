@@ -4,7 +4,7 @@ android {
     compileSdkVersion 28
     defaultConfig {
         applicationId "com.example.hcia2"
-        minSdkVersion 14
+        minSdkVersion 16
         targetSdkVersion 28
         versionCode 1
         versionName "1.0"
@@ -25,4 +25,9 @@ dependencies {
     testImplementation 'junit:junit:4.12'
     androidTestImplementation 'com.android.support.test:runner:1.0.2'
     androidTestImplementation 'com.android.support.test.espresso:espresso-core:3.0.2'
+    
+    // ML Kit 人脸识别依赖
+    implementation 'com.google.android.gms:play-services-mlkit-face-detection:16.1.5'
+    // 可选：如果要使用设备上的模型
+    implementation 'com.google.android.gms:play-services-mlkit-face-detection:16.1.5'
 }
