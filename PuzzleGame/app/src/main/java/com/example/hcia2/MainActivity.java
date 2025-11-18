@@ -1,25 +1,35 @@
 package com.example.hcia2;
 
+import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
-import android.graphics.BlurMaskFilter;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.os.Environment;
 import android.os.Handler;
 import android.os.Message;
-import android.print.PrinterId;
+import android.provider.MediaStore;
+import android.support.v4.app.ActivityCompat;
+import android.support.v4.content.ContextCompat;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.ImageView;
 import android.widget.TableLayout;
 import android.widget.TableRow;
 import android.widget.TextView;
 import android.widget.Toast;
-import android.widget.Toolbar;
+import java.io.File;
+import java.io.IOException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Random;
+import java.util.Timer;
+import java.util.TimerTask;
 
 import java.util.Random;
 import java.util.Timer;
@@ -38,10 +48,19 @@ public class MainActivity extends AppCompatActivity {
 
     private TextView mScoreTextView;
     private Button mNewGameButton;
+    private Button mSelectImageButton;
+    private Button mTakePhotoButton;
+    private Button mShareButton;
     private EditText levelEditText;
     private TextView timeTextView;
     private TableLayout tableLayout;
     private TextView stepTextView;
+
+    private static final int REQUEST_SELECT_IMAGE = 1;
+    private static final int REQUEST_TAKE_PHOTO = 2;
+    private static final int REQUEST_PERMISSIONS = 3;
+    private Uri mImageUri;
+    private Bitmap mCurrentBitmap;
 
     private int time;
     private int step;
@@ -120,13 +139,35 @@ public class MainActivity extends AppCompatActivity {
         mScoreTextView = (TextView)findViewById(R.id.text_score);
         tableLayout = (TableLayout)findViewById(R.id.tableLayout);
         mNewGameButton = (Button)findViewById(R.id.newGameBtn);
+        mSelectImageButton = (Button)findViewById(R.id.btnSelectImage);
+        mTakePhotoButton = (Button)findViewById(R.id.btnTakePhoto);
+        mShareButton = (Button)findViewById(R.id.btnShare);
         levelEditText = (EditText)findViewById(R.id.LevelEditText);
         timeTextView = (TextView)findViewById(R.id.timeTextView);
         stepTextView = (TextView)findViewById(R.id.stepTextView);
 
 
         mNewGameButton.setOnClickListener(mNewGameButtonOnClickListener);
+        mSelectImageButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                selectImage();
+            }
+        });
+        mTakePhotoButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                takePhoto();
+            }
+        });
+        mShareButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                shareResult();
+            }
+        });
 
+        checkPermissions();
         initGames();
         updateGameState();
 
@@ -135,15 +176,18 @@ public class MainActivity extends AppCompatActivity {
     private void initGames() {
         mPuzzleGameBoard = new PuzzleGameBoard(mPuzzleBoardSize, mPuzzleBoardSize);
 
-        Bitmap fullImageBitmap = BitmapFactory.decodeResource(getResources(), TILE_IMAGE_ID);
+        // 默认使用kitty图片，如果有用户选择的图片则使用用户选择的图片
+        if (mCurrentBitmap == null) {
+            mCurrentBitmap = BitmapFactory.decodeResource(getResources(), TILE_IMAGE_ID);
+        }
 
         //切图片
-        int fullImageWidth = fullImageBitmap.getWidth();
-        int fullImageHeight = fullImageBitmap.getHeight();
+        int fullImageWidth = mCurrentBitmap.getWidth();
+        int fullImageHeight = mCurrentBitmap.getHeight();
         int squareImageSize = (fullImageWidth > fullImageHeight) ? fullImageWidth : fullImageHeight;
 
-        fullImageBitmap = Bitmap.createScaledBitmap(
-                fullImageBitmap,
+        Bitmap scaledBitmap = Bitmap.createScaledBitmap(
+                mCurrentBitmap,
                 squareImageSize,
                 squareImageSize,
                 false);
@@ -160,7 +204,7 @@ public class MainActivity extends AppCompatActivity {
         for (int i = 0; i < mPuzzleBoardSize; i++){
             for(int j = 0;j< mPuzzleBoardSize; j++){
                 Bitmap bm = PuzzleImageUtil.getSubdivisionOfBitmap(
-                        fullImageBitmap,
+                        scaledBitmap,
                         singleImageSize,
                         singleImageSize,
                         i,
@@ -301,6 +345,103 @@ public class MainActivity extends AppCompatActivity {
             }
         }
         return true;
+    }
+
+    // 检查权限
+    private void checkPermissions() {
+        if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED ||
+                ContextCompat.checkSelfPermission(this, android.Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED ||
+                ContextCompat.checkSelfPermission(this, android.Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this, new String[]{
+                    android.Manifest.permission.READ_EXTERNAL_STORAGE,
+                    android.Manifest.permission.CAMERA,
+                    android.Manifest.permission.WRITE_EXTERNAL_STORAGE
+            }, REQUEST_PERMISSIONS);
+        }
+    }
+
+    // 选择图片
+    private void selectImage() {
+        Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+        startActivityForResult(intent, REQUEST_SELECT_IMAGE);
+    }
+
+    // 拍照
+    private void takePhoto() {
+        Intent takePictureIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+        if (takePictureIntent.resolveActivity(getPackageManager()) != null) {
+            File photoFile = null;
+            try {
+                photoFile = createImageFile();
+            } catch (IOException ex) {
+                ex.printStackTrace();
+            }
+            if (photoFile != null) {
+                mImageUri = Uri.fromFile(photoFile);
+                takePictureIntent.putExtra(MediaStore.EXTRA_OUTPUT, mImageUri);
+                startActivityForResult(takePictureIntent, REQUEST_TAKE_PHOTO);
+            }
+        }
+    }
+
+    // 创建图片文件
+    private File createImageFile() throws IOException {
+        String timeStamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
+        String imageFileName = "JPEG_" + timeStamp + "_";
+        File storageDir = getExternalFilesDir(Environment.DIRECTORY_PICTURES);
+        File image = File.createTempFile(
+                imageFileName,  /* prefix */
+                ".jpg",         /* suffix */
+                storageDir      /* directory */
+        );
+        return image;
+    }
+
+    // 分享结果
+    private void shareResult() {
+        if (mGameState == PuzzleGameState.WON) {
+            Intent shareIntent = new Intent(Intent.ACTION_SEND);
+            shareIntent.setType("text/plain");
+            shareIntent.putExtra(Intent.EXTRA_TEXT, "I won the puzzle game! Level: " + mPuzzleBoardSize + ", Time: " + time + "s, Steps: " + step);
+            startActivity(Intent.createChooser(shareIntent, "Share using"));
+        } else {
+            Toast.makeText(this, "You haven't won yet!", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    // 处理图片选择和拍照结果
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (resultCode == RESULT_OK) {
+            if (requestCode == REQUEST_SELECT_IMAGE && data != null) {
+                Uri selectedImage = data.getData();
+                try {
+                    mCurrentBitmap = MediaStore.Images.Media.getBitmap(this.getContentResolver(), selectedImage);
+                    restartGameWithNewImage();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                    Toast.makeText(this, "Failed to load image", Toast.LENGTH_SHORT).show();
+                }
+            } else if (requestCode == REQUEST_TAKE_PHOTO) {
+                try {
+                    mCurrentBitmap = MediaStore.Images.Media.getBitmap(this.getContentResolver(), mImageUri);
+                    restartGameWithNewImage();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                    Toast.makeText(this, "Failed to load photo", Toast.LENGTH_SHORT).show();
+                }
+            }
+        }
+    }
+
+    // 使用新图片重新开始游戏
+    private void restartGameWithNewImage() {
+        mGameState = PuzzleGameState.NONE;
+        tableLayout.removeAllViews();
+        initGames();
+        updateGameState();
+        startNewGame();
     }
 
     private void upDateScore(){
