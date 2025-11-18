@@ -1,0 +1,7 @@
+#Internal package file, do not edit.
+#Tue Nov 18 10:02:56 CST 2025
+0.baseType=DIRECTORY
+0.base=G\:\\child\\trae\\Puzzle-Game-Android\\PuzzleGame\\app\\build\\intermediates\\dex\\release\\mergeDexRelease\\out
+0.path=classes.dex
+0.set=DEX
+count=1
