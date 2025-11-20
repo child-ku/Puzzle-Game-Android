@@ -1,0 +1,4 @@
+#Thu Nov 20 13:13:22 CST 2025
+base.0=G\:\\child\\trae\\Puzzle-Game-Android\\PuzzleGame\\app\\build\\intermediates\\dex\\debug\\mergeDexDebug\\out
+path.0=classes.dex
+renamed.0=classes.dex

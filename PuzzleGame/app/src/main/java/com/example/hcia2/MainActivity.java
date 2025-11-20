@@ -7,6 +7,7 @@ import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Handler;
 import android.os.Message;
+import android.content.Intent;
 import android.print.PrinterId;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
@@ -42,7 +43,8 @@ public class MainActivity extends AppCompatActivity {
     private TextView timeTextView;
     private TableLayout tableLayout;
     private TextView stepTextView;
-
+    private Button historyBtn;
+    private String phoneNumber;
     private int time;
     private int step;
     private Timer timer = new Timer();
@@ -115,17 +117,30 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        // 获取登录信息
+        Intent intent = getIntent();
+        phoneNumber = intent.getStringExtra("phoneNumber");
+
         // TODO: 2019/5/17
 
         mScoreTextView = (TextView)findViewById(R.id.text_score);
         tableLayout = (TableLayout)findViewById(R.id.tableLayout);
         mNewGameButton = (Button)findViewById(R.id.newGameBtn);
+        historyBtn = (Button)findViewById(R.id.historyBtn);
         levelEditText = (EditText)findViewById(R.id.LevelEditText);
         timeTextView = (TextView)findViewById(R.id.timeTextView);
         stepTextView = (TextView)findViewById(R.id.stepTextView);
 
 
         mNewGameButton.setOnClickListener(mNewGameButtonOnClickListener);
+        historyBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(MainActivity.this, HistoryActivity.class);
+                intent.putExtra("phoneNumber", phoneNumber);
+                startActivity(intent);
+            }
+        });
 
         initGames();
         updateGameState();
@@ -273,6 +288,9 @@ public class MainActivity extends AppCompatActivity {
                 }
             }
 
+            // 保存游戏历史记录
+            saveGameHistory();
+
             Toast.makeText(MainActivity.this, "You win!", Toast.LENGTH_SHORT).show();
         }
     }
@@ -361,6 +379,22 @@ public class MainActivity extends AppCompatActivity {
         }
     };
 
+    private void saveGameHistory() {
+        if (phoneNumber == null) {
+            return;
+        }
+        
+        GameHistory gameHistory = new GameHistory();
+        gameHistory.setPhoneNumber(phoneNumber);
+        gameHistory.setLevel(mPuzzleBoardSize);
+        gameHistory.setStep(step);
+        gameHistory.setTime(time);
+        gameHistory.setScore(mPuzzleBoardSize * step * 10 - time);
+        gameHistory.setFinishTime(System.currentTimeMillis());
+        
+        GreenDaoManager.getInstance(this).getGameHistoryDao().insert(gameHistory);
+    }
+    
     private void setLevel(){
         int level = Integer.parseInt(levelEditText.getText().toString());
         if(level < 3){
