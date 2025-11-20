@@ -55,10 +55,16 @@ public class HistoryActivity extends AppCompatActivity {
         // 查询数据库获取历史记录
         GameHistoryDao gameHistoryDao = GreenDaoManager.getInstance(this).getGameHistoryDao();
         QueryBuilder<GameHistory> queryBuilder = gameHistoryDao.queryBuilder();
-        gameHistoryList = queryBuilder
-                .where(GameHistoryDao.Properties.PhoneNumber.eq(phoneNumber))
-                .orderDesc(GameHistoryDao.Properties.FinishTime)
-                .list();
+        if (phoneNumber != null) {
+            gameHistoryList = queryBuilder
+                    .where(GameHistoryDao.Properties.PhoneNumber.eq(phoneNumber))
+                    .orderDesc(GameHistoryDao.Properties.FinishTime)
+                    .list();
+        } else {
+            gameHistoryList = queryBuilder
+                    .orderDesc(GameHistoryDao.Properties.FinishTime)
+                    .list();
+        }
 
         // 设置适配器
         HistoryAdapter adapter = new HistoryAdapter();
